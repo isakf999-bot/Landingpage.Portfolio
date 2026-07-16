@@ -1,0 +1,118 @@
+.btn {
+  --btn-h: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  height: var(--btn-h);
+  padding-inline: var(--sp-5);
+  border-radius: var(--r-pill);
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  position: relative;
+  isolation: isolate;
+  transition:
+    transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    background var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.btn__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.btn svg {
+  flex: none;
+}
+
+.btn--lg {
+  --btn-h: 52px;
+  padding-inline: var(--sp-6);
+  font-size: var(--fs-base);
+}
+
+/* ---- Primary: gradient + violet glow ----------------------- */
+.btn--primary {
+  color: var(--on-accent);
+  background: var(--grad-brand);
+  box-shadow: var(--shadow-glow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.btn--primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0));
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease);
+  z-index: -1;
+}
+
+.btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.btn--primary:hover::before {
+  opacity: 1;
+}
+
+.btn--primary:active {
+  transform: translateY(0);
+}
+
+/* ---- Secondary: glass ------------------------------------- */
+.btn--secondary {
+  color: var(--text-hi);
+  background: var(--surface-2);
+  border: 1px solid var(--hairline-strong);
+  backdrop-filter: blur(10px);
+}
+
+.btn--secondary:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.btn--secondary:active {
+  transform: translateY(0);
+}
+
+/* ---- Ghost ------------------------------------------------- */
+.btn--ghost {
+  color: var(--text);
+  background: transparent;
+  padding-inline: var(--sp-4);
+}
+
+.btn--ghost:hover {
+  color: var(--text-hi);
+  background: var(--surface);
+}
+
+/* ---- Disabled --------------------------------------------- */
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  opacity: 0.45;
+  pointer-events: none;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn svg {
+  transition: transform var(--dur) var(--ease);
+}
+
+.btn:hover svg[data-arrow] {
+  transform: translateX(3px);
+}

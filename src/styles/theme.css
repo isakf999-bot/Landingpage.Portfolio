@@ -1,0 +1,99 @@
+/* ============================================================
+   Nebula — Design Tokens
+   Single source of truth for color, type, spacing, radius, depth.
+   Component CSS references these via var(--token) — never hardcode.
+   ============================================================ */
+
+:root {
+  /* ---- Color: dark base ------------------------------------ */
+  --bg-base: #0a0a0f;          /* page background, near-black with blue cast */
+  --bg-raise: #101017;         /* raised sections */
+  --bg-elev: #14141c;          /* elevated panels */
+  --surface: rgba(255, 255, 255, 0.028);   /* glass fill */
+  --surface-2: rgba(255, 255, 255, 0.05);  /* glass fill, stronger */
+  --hairline: rgba(255, 255, 255, 0.08);   /* subtle border */
+  --hairline-strong: rgba(255, 255, 255, 0.14);
+
+  /* ---- Color: brand violet --------------------------------- */
+  --violet-100: #efeaff;
+  --violet-300: #c3b2ff;
+  --violet-400: #9d86ff;
+  --violet-500: #7b5cff;       /* primary accent */
+  --violet-600: #6d5ae6;
+  --violet-700: #4f3fb0;
+  --indigo-500: #4f6cff;       /* gradient partner */
+  --cyan-400: #57c9ff;         /* rare secondary highlight */
+
+  /* ---- Color: text ----------------------------------------- */
+  --text-hi: #f4f3f8;          /* headings / high emphasis */
+  --text: #c9c8d4;             /* body */
+  --text-mut: #8a8a99;         /* muted / captions */
+  --text-faint: #5b5b69;       /* disabled / faintest */
+
+  /* ---- Color: semantic ------------------------------------- */
+  --pos: #46e0a0;
+  --neg: #ff6b81;
+  --on-accent: #ffffff;
+
+  /* ---- Gradients ------------------------------------------- */
+  --grad-brand: linear-gradient(135deg, var(--violet-400) 0%, var(--violet-600) 55%, var(--indigo-500) 100%);
+  --grad-text: linear-gradient(120deg, #ffffff 0%, #d9d2ff 45%, var(--violet-400) 100%);
+  --grad-glow: radial-gradient(60% 60% at 50% 0%, rgba(123, 92, 255, 0.35) 0%, rgba(123, 92, 255, 0) 70%);
+
+  /* ---- Typography ------------------------------------------ */
+  --font-display: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+
+  /* type scale — ~1.28 ratio */
+  --fs-xs: 0.78rem;    /* 12.5px */
+  --fs-sm: 0.875rem;   /* 14px */
+  --fs-base: 1rem;     /* 16px */
+  --fs-md: 1.15rem;
+  --fs-lg: 1.4rem;
+  --fs-xl: 1.85rem;
+  --fs-2xl: 2.5rem;
+  --fs-3xl: 3.35rem;
+  --fs-4xl: 4.4rem;
+  --fs-5xl: 5.4rem;
+
+  --lh-tight: 1.04;
+  --lh-snug: 1.2;
+  --lh-body: 1.65;
+
+  /* ---- Spacing scale (4-based) ----------------------------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+  --sp-10: 128px;
+  --sp-11: 160px;
+
+  /* ---- Radius --------------------------------------------- */
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --r-pill: 999px;
+
+  /* ---- Layout --------------------------------------------- */
+  --container: 1200px;
+  --container-narrow: 880px;
+  --nav-h: 72px;
+
+  /* ---- Depth (soft, low-opacity) --------------------------- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 12px 30px -12px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 30px 70px -20px rgba(0, 0, 0, 0.7);
+  --shadow-glow: 0 24px 80px -24px rgba(123, 92, 255, 0.55);
+  --shadow-glow-sm: 0 10px 40px -14px rgba(123, 92, 255, 0.5);
+
+  /* ---- Motion --------------------------------------------- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 220ms;
+  --dur-slow: 520ms;
+}

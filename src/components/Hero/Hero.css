@@ -1,0 +1,173 @@
+.hero {
+  position: relative;
+  padding-top: calc(var(--nav-h) + var(--sp-9));
+  padding-bottom: var(--sp-9);
+  overflow: hidden;
+  text-align: center;
+}
+
+/* violet aurora bloom behind the headline */
+.hero__glow {
+  position: absolute;
+  top: -8%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1100px, 120%);
+  height: 720px;
+  background: var(--grad-glow);
+  filter: blur(10px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* faint perspective grid, fading out — atmosphere like the Storm ref */
+.hero__grid-lines {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(70% 55% at 50% 30%, #000 0%, transparent 75%);
+  -webkit-mask-image: radial-gradient(70% 55% at 50% 30%, #000 0%, transparent 75%);
+  pointer-events: none;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ---- Badge ------------------------------------------------- */
+.hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 6px 6px 6px 14px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--hairline);
+  backdrop-filter: blur(10px);
+  font-size: var(--fs-sm);
+  color: var(--text);
+  animation: hero-fade 0.7s var(--ease) both;
+  transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+
+.hero__badge:hover {
+  border-color: rgba(123, 92, 255, 0.4);
+  background: rgba(123, 92, 255, 0.08);
+}
+
+.hero__badge-icon {
+  display: grid;
+  place-items: center;
+  color: var(--violet-300);
+}
+
+.hero__badge-text {
+  font-weight: 500;
+}
+
+.hero__badge-arrow {
+  color: var(--violet-300);
+  padding: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--r-pill);
+  background: rgba(123, 92, 255, 0.14);
+}
+
+/* ---- Title ------------------------------------------------- */
+.hero__title {
+  margin-top: var(--sp-5);
+  font-size: clamp(2.6rem, 6.4vw, var(--fs-5xl));
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  animation: hero-fade 0.7s var(--ease) 0.05s both;
+}
+
+.hero__sub {
+  margin-top: var(--sp-5);
+  max-width: 620px;
+  font-size: var(--fs-md);
+  color: var(--text-mut);
+  line-height: var(--lh-body);
+  animation: hero-fade 0.7s var(--ease) 0.12s both;
+}
+
+.hero__cta {
+  margin-top: var(--sp-7);
+  display: flex;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+  justify-content: center;
+  animation: hero-fade 0.7s var(--ease) 0.18s both;
+}
+
+.hero__trust {
+  margin-top: var(--sp-5);
+  font-size: var(--fs-sm);
+  color: var(--text-faint);
+  letter-spacing: 0.01em;
+  animation: hero-fade 0.7s var(--ease) 0.24s both;
+}
+
+/* ---- Product preview mount --------------------------------- */
+.hero__preview {
+  position: relative;
+  z-index: 2;
+  margin-top: var(--sp-9);
+  animation: hero-rise 0.9s var(--ease) 0.3s both;
+  perspective: 1800px;
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(48px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__badge,
+  .hero__title,
+  .hero__sub,
+  .hero__cta,
+  .hero__trust,
+  .hero__preview {
+    animation: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero {
+    padding-top: calc(var(--nav-h) + var(--sp-7));
+  }
+  .hero__cta {
+    width: 100%;
+  }
+  .hero__cta .btn {
+    flex: 1;
+  }
+}

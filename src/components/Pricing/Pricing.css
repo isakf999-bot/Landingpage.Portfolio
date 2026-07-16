@@ -1,0 +1,220 @@
+.pricing__head {
+  max-width: 640px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.pricing__head .eyebrow::before {
+  display: none;
+}
+
+/* ---- billing toggle ---------------------------------------- */
+.pricing__toggle {
+  position: relative;
+  display: inline-flex;
+  margin-top: var(--sp-6);
+  padding: 5px;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+}
+
+.pricing__toggle-btn {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 20px;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-mut);
+  transition: color var(--dur) var(--ease);
+}
+
+.pricing__toggle-btn.is-on {
+  color: var(--text-hi);
+}
+
+.pricing__save {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--pos);
+}
+
+.pricing__toggle-thumb {
+  position: absolute;
+  z-index: 0;
+  top: 5px;
+  bottom: 5px;
+  width: calc(50% - 5px);
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  border: 1px solid var(--hairline-strong);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur) var(--ease);
+}
+
+.pricing__toggle-thumb--monthly {
+  transform: translateX(0);
+  left: 5px;
+}
+
+.pricing__toggle-thumb--annual {
+  transform: translateX(100%);
+  left: 5px;
+}
+
+/* ---- grid -------------------------------------------------- */
+.pricing__grid {
+  margin-top: var(--sp-8);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-4);
+  align-items: start;
+}
+
+.plan {
+  position: relative;
+  padding: var(--sp-6);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+.plan:hover {
+  transform: translateY(-4px);
+  border-color: var(--hairline-strong);
+}
+
+/* featured card — elevated + glow */
+.plan--featured {
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(123, 92, 255, 0.16), transparent 60%),
+    var(--surface-2);
+  border-color: rgba(123, 92, 255, 0.4);
+  box-shadow: var(--shadow-glow-sm);
+  transform: translateY(-8px);
+}
+
+.plan--featured:hover {
+  transform: translateY(-12px);
+}
+
+.plan__badge {
+  position: absolute;
+  top: var(--sp-5);
+  right: var(--sp-5);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+  padding: 5px 11px;
+  border-radius: var(--r-pill);
+  background: var(--grad-brand);
+  box-shadow: var(--shadow-glow-sm);
+}
+
+.plan__name {
+  font-size: var(--fs-lg);
+  font-weight: 600;
+}
+
+.plan__tagline {
+  margin-top: 6px;
+  font-size: var(--fs-sm);
+  color: var(--text-mut);
+  min-height: 40px;
+}
+
+.plan__price {
+  margin-top: var(--sp-5);
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.plan__amount {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text-hi);
+  line-height: 1;
+}
+
+.plan__custom {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--text-hi);
+  letter-spacing: -0.02em;
+}
+
+.plan__period {
+  font-size: var(--fs-sm);
+  color: var(--text-mut);
+}
+
+.plan__billed {
+  display: block;
+  margin-top: 6px;
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+}
+
+.plan__cta {
+  width: 100%;
+  margin-top: var(--sp-5);
+}
+
+.plan__features {
+  margin-top: var(--sp-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding-top: var(--sp-5);
+  border-top: 1px solid var(--hairline);
+}
+
+.plan__feature {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  font-size: var(--fs-sm);
+  color: var(--text);
+}
+
+.plan__check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  color: var(--violet-300);
+  background: rgba(123, 92, 255, 0.14);
+}
+
+.plan--featured .plan__check {
+  color: #fff;
+  background: var(--grad-brand);
+}
+
+@media (max-width: 900px) {
+  .pricing__grid {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+    margin-inline: auto;
+  }
+  .plan--featured {
+    transform: none;
+    order: -1;
+  }
+  .plan--featured:hover {
+    transform: translateY(-4px);
+  }
+}

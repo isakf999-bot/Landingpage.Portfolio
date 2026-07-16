@@ -1,0 +1,195 @@
+.spotlight {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight__glow {
+  position: absolute;
+  top: 20%;
+  right: -10%;
+  width: 560px;
+  height: 560px;
+  background: radial-gradient(circle, rgba(79, 108, 255, 0.12), transparent 65%);
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+.spotlight__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-8);
+  align-items: center;
+}
+
+.spotlight__title {
+  font-size: var(--fs-2xl);
+  margin-top: var(--sp-4);
+}
+
+.spotlight__lead {
+  margin-top: var(--sp-4);
+  color: var(--text-mut);
+  font-size: var(--fs-md);
+  max-width: 44ch;
+}
+
+/* ---- steps ------------------------------------------------- */
+.spotlight__steps {
+  margin-top: var(--sp-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.spotlight__step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-4);
+  text-align: left;
+  padding: var(--sp-4);
+  border-radius: var(--r-md);
+  border: 1px solid transparent;
+  transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+.spotlight__step:hover {
+  background: var(--surface);
+}
+
+.spotlight__step--active {
+  background: var(--surface-2);
+  border-color: rgba(123, 92, 255, 0.28);
+}
+
+.spotlight__step-n {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--violet-300);
+  padding-top: 2px;
+  flex: none;
+  width: 26px;
+}
+
+.spotlight__step-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.spotlight__step-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-md);
+  color: var(--text-hi);
+}
+
+.spotlight__step-desc {
+  font-size: var(--fs-sm);
+  color: var(--text-mut);
+  line-height: 1.55;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height var(--dur-slow) var(--ease), opacity var(--dur) var(--ease),
+    margin var(--dur) var(--ease);
+}
+
+.spotlight__step--active .spotlight__step-desc {
+  max-height: 120px;
+  opacity: 1;
+  margin-top: 2px;
+}
+
+.spotlight__step-arrow {
+  flex: none;
+  color: var(--text-faint);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.spotlight__step--active .spotlight__step-arrow {
+  opacity: 1;
+  transform: none;
+  color: var(--violet-300);
+}
+
+/* ---- terminal ---------------------------------------------- */
+.spotlight__terminal {
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, #101017, #0c0c12);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-lg), var(--shadow-glow-sm);
+  overflow: hidden;
+}
+
+.spotlight__term-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--hairline);
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.spotlight__dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.spotlight__dot:nth-child(1) { background: #ff5f57; opacity: 0.7; }
+.spotlight__dot:nth-child(2) { background: #febc2e; opacity: 0.7; }
+.spotlight__dot:nth-child(3) { background: #28c840; opacity: 0.7; }
+
+.spotlight__term-title {
+  margin-left: 10px;
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+}
+
+.spotlight__term-body {
+  padding: var(--sp-5) var(--sp-5) var(--sp-6);
+  font-family: 'SFMono-Regular', ui-monospace, 'Cascadia Code', 'Consolas', monospace;
+  font-size: 0.86rem;
+  line-height: 1.9;
+  display: flex;
+  flex-direction: column;
+  min-height: 190px;
+}
+
+.spotlight__line {
+  display: block;
+  white-space: pre-wrap;
+  animation: term-in 0.4s var(--ease) both;
+}
+
+.spotlight__line:nth-child(2) { animation-delay: 0.06s; }
+.spotlight__line:nth-child(3) { animation-delay: 0.12s; }
+.spotlight__line:nth-child(4) { animation-delay: 0.2s; }
+
+.spotlight__prompt {
+  color: var(--violet-400);
+  margin-right: 8px;
+}
+
+.spotlight__line--cmd { color: var(--text-hi); }
+.spotlight__line--arg { color: var(--text-mut); }
+.spotlight__line--ok { color: var(--pos); margin-top: 6px; }
+
+@keyframes term-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 900px) {
+  .spotlight__grid {
+    grid-template-columns: 1fr;
+    gap: var(--sp-7);
+  }
+}
